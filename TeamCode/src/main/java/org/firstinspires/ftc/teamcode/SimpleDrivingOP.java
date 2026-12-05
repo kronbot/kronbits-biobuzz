@@ -97,7 +97,7 @@ public class SimpleDrivingOP extends LinearOpMode {
         {
             outake.setPower(_outake_pow);
         }
-        //192.168.43.1
+        ///CONTROL HUUB IP 192.168.43.1
         intake.setDirection(DcMotor.Direction.FORWARD);
         if(gamepad1.rightBumperWasPressed())
         {

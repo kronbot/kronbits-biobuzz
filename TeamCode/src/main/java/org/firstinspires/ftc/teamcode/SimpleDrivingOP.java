@@ -1,4 +1,4 @@
-/* Copyright (c) 2021 FIRST. All rights reserved.
+package org.firstinspires.ftc.teamcode;/* Copyright (c) 2021 FIRST. All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without modification,
  * are permitted (subject to the limitations in the disclaimer below) provided that
@@ -27,7 +27,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.firstinspires.ftc.robotcontroller.external.samples;
+//package org.firstinspires.ftc.robotcontroller.external.samples;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -65,7 +65,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  */
 
 @TeleOp(name="Basic: Omni Linear OpMode", group="Linear OpMode")
-@Disabled
 public class SimpleDrivingOP extends LinearOpMode {
 
     // Declare OpMode members for each of the 4 motors.
@@ -76,39 +75,18 @@ public class SimpleDrivingOP extends LinearOpMode {
     private DcMotor backRightDrive = null;
 
     private DcMotor intake = null;
-    private double _intake_pow = 0.5;
-    private boolean _intake_on = false;
+    private double _intake_pow = 1;
 
     private DcMotor transfer = null;
-    private double _transfer_pow = 0.5;
+    private double _transfer_pow = 1;
 
     private DcMotor outake = null;
-    private double _outake_pow=0.75;
+    private double _outake_pow=0.2;
 
     @Override
     public void runOpMode()
     {
-        outake.setDirection(DcMotor.Direction.FORWARD);
-        if(gamepad1.leftTriggerWasPressed())
-        {
-            outake.setPower(_outake_pow);
-        }
-        if(gamepad1.leftTriggerWasReleased())
-        {
-            outake.setPower(_outake_pow);
-        }
-        ///CONTROL HUUB IP 192.168.43.1
-        intake.setDirection(DcMotor.Direction.FORWARD);
-        if(gamepad1.rightBumperWasPressed())
-        {
-            intake.setPower(_intake_pow);
-            transfer.setPower(_transfer_pow);
-        }
-        if(gamepad1.rightBumperWasReleased())
-        {
-            intake.setPower(0);
-            transfer.setPower(0);
-        }
+
 
         // Initialize the hardware variables. Note that the strings used here must correspond
         // to the names assigned during the robot configuration step on the DS or RC devices.
@@ -116,6 +94,11 @@ public class SimpleDrivingOP extends LinearOpMode {
         backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+
+        intake = hardwareMap.get(DcMotor.class, "intake");
+        transfer = hardwareMap.get(DcMotor.class, "transfer");
+        outake = hardwareMap.get(DcMotor.class, "outake");
+
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
@@ -127,7 +110,7 @@ public class SimpleDrivingOP extends LinearOpMode {
         // when you first test your robot, push the left joystick forward and observe the direction the wheels turn.
         // Reverse the direction (flip FORWARD <-> REVERSE ) of any wheel that runs backward
         // Keep testing until ALL the wheels move the robot forward when you push the left joystick forward.
-        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
+        frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -141,6 +124,28 @@ public class SimpleDrivingOP extends LinearOpMode {
 
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
+
+            outake.setDirection(DcMotor.Direction.FORWARD);
+            if(gamepad1.leftTriggerWasPressed())
+            {
+                outake.setPower(_outake_pow);
+            }
+            if(gamepad1.leftTriggerWasReleased())
+            {
+                outake.setPower(0);
+            }
+            ///CONTROL HUB IP 192.168.43.1
+            intake.setDirection(DcMotor.Direction.FORWARD);
+            if(gamepad1.rightTriggerWasPressed())
+            {
+                intake.setPower(_intake_pow);
+                transfer.setPower(_transfer_pow);
+            }
+            if(gamepad1.rightTriggerWasPressed())
+            {
+                intake.setPower(0);
+                transfer.setPower(0);
+            }
             double max;
 
             // POV Mode uses left joystick to go forward & strafe, and right joystick to rotate.

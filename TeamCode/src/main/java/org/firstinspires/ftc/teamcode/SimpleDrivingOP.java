@@ -33,8 +33,12 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.Constants;
 
 /*
  * This file contains an example of a Linear "OpMode".
@@ -74,14 +78,16 @@ public class SimpleDrivingOP extends LinearOpMode {
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
 
+    private double _intake_pow = Constants._intake_pow;
+    private double _transfer_pow = Constants._transfer_pow;
+    private double _outake_pow = Constants._outake_pow;
+
     private DcMotor intake = null;
-    private double _intake_pow = 1;
 
     private DcMotor transfer = null;
-    private double _transfer_pow = 1;
 
-    private DcMotor outake = null;
-    private double _outake_pow=0.2;
+    private DcMotorEx outake = null;
+
 
     @Override
     public void runOpMode()
@@ -97,7 +103,7 @@ public class SimpleDrivingOP extends LinearOpMode {
 
         intake = hardwareMap.get(DcMotor.class, "intake");
         transfer = hardwareMap.get(DcMotor.class, "transfer");
-        outake = hardwareMap.get(DcMotor.class, "outake");
+        outake = hardwareMap.get(DcMotorEx.class, "outake");
 
 
         // ########################################################################################
@@ -114,6 +120,10 @@ public class SimpleDrivingOP extends LinearOpMode {
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+        outake.setDirection(DcMotor.Direction.FORWARD);
+        intake.setDirection(DcMotor.Direction.FORWARD);
+
+        outake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         // Wait for the game to start (driver presses START)
         telemetry.addData("Status", "Initialized");
@@ -125,7 +135,7 @@ public class SimpleDrivingOP extends LinearOpMode {
         // run until the end of the match (driver presses STOP)
         while (opModeIsActive()) {
 
-            outake.setDirection(DcMotor.Direction.FORWARD);
+
             if(gamepad1.leftTriggerWasPressed())
             {
                 outake.setPower(_outake_pow);
@@ -134,14 +144,15 @@ public class SimpleDrivingOP extends LinearOpMode {
             {
                 outake.setPower(0);
             }
+
             ///CONTROL HUB IP 192.168.43.1
-            intake.setDirection(DcMotor.Direction.FORWARD);
+
             if(gamepad1.rightTriggerWasPressed())
             {
                 intake.setPower(_intake_pow);
                 transfer.setPower(_transfer_pow);
             }
-            if(gamepad1.rightTriggerWasPressed())
+            if(gamepad1.rightTriggerWasReleased())
             {
                 intake.setPower(0);
                 transfer.setPower(0);
@@ -198,8 +209,11 @@ public class SimpleDrivingOP extends LinearOpMode {
 
             // Show the elapsed game time and wheel power.
             telemetry.addData("Status", "Run Time: " + runtime.toString());
+            telemetry.addData("Outake Power", outake.getVelocity());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
             telemetry.update();
+
+            _outake_pow = Constants._outake_pow;
         }
     }}

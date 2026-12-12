@@ -44,7 +44,7 @@ public class SimpleDrivingOP extends LinearOpMode {
         transfer = hardwareMap.get(DcMotor.class, "transfer");
         outake = hardwareMap.get(DcMotorEx.class, "outake");
 
-        frontLeftDrive.setDirection(DcMotor.Direction.FORWARD);
+        frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -73,33 +73,41 @@ public class SimpleDrivingOP extends LinearOpMode {
 
             if(gamepad1.leftTriggerWasPressed())
             {
-                intake.setPower(_intake_pow);
-                transfer.setPower(_transfer_pow);
+                intake.setPower(_intake_pow);   //intake
+
             }
             if(gamepad1.leftTriggerWasReleased())
             {
                 intake.setPower(0);
-                transfer.setPower(0);
             }
 
             if(gamepad1.leftBumperWasPressed())
             {
-                intake.setPower(-_intake_pow);
-                transfer.setPower(-_transfer_pow);
+                transfer.setPower(_transfer_pow);   //transfer
             }
             if(gamepad1.leftBumperWasReleased())
             {
-                intake.setPower(0);
                 transfer.setPower(0);
+            }
+
+            if(gamepad1.crossWasPressed())
+            {
+                transfer.setPower(-_transfer_pow);   //garbage balls
+                intake.setPower(-_intake_pow)
+            }
+            if(gamepad1.crossWasReleased())
+            {
+                transfer.setPower(0);
+                intake.setPower(0);
             }
 
             ///CONTROL HUB IP 192.168.43.1
 
-            if(gamepad1.rightBumperWasPressed())
+            if(gamepad1.triangleWasPressed())
             {
                 if(_outake_is_on == true)
                 {
-                    outake.setVelocity(0);
+                    outake.setVelocity(0);  //outake
                     _outake_is_on=false;
                 }
                 else

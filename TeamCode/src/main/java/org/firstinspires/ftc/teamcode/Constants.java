@@ -5,5 +5,5 @@ import com.acmerobotics.dashboard.config.Config;
 public class Constants {
     public static double _intake_pow = 1;
     public static double _transfer_pow = 1;
-    public static double _outake_pow=0.75;
+    public static double _outake_velocity=1200;
 }

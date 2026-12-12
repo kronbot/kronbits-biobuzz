@@ -53,6 +53,15 @@ public class SimpleDrivingOP extends LinearOpMode {
 
         outake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
+        frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        outake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+
         telemetry.addData("Status", "Initialized");
         telemetry.update();
 
@@ -88,13 +97,16 @@ public class SimpleDrivingOP extends LinearOpMode {
 
             if(gamepad1.rightBumperWasPressed())
             {
-                outake.setVelocity(_outake_velocity);
-                _outake_is_on=true;
-            }
-            if(gamepad1.rightBumperWasPressed())
-            {
-                outake.setVelocity(0);
-                _outake_is_on=false;
+                if(_outake_is_on == true)
+                {
+                    outake.setVelocity(0);
+                    _outake_is_on=false;
+                }
+                else
+                {
+                    outake.setVelocity(_outake_velocity);
+                    _outake_is_on=true;
+                }
             }
 
 
@@ -129,7 +141,7 @@ public class SimpleDrivingOP extends LinearOpMode {
             telemetry.addData("Outake Power", outake.getVelocity());
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
-            telemetry.addData("Outake is on:", _outake_is_on)
+            telemetry.addData("Outake is on:", _outake_is_on);
             telemetry.update();
 
             _outake_velocity = Constants._outake_velocity;

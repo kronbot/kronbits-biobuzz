@@ -93,7 +93,7 @@ public class SimpleDrivingOP extends LinearOpMode {
             if(gamepad1.crossWasPressed())
             {
                 transfer.setPower(-_transfer_pow);   //garbage balls
-                intake.setPower(-_intake_pow)
+                intake.setPower(-_intake_pow);
             }
             if(gamepad1.crossWasReleased())
             {

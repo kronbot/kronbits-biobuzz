@@ -14,12 +14,10 @@ public class SimpleDrivingOP extends LinearOpMode {
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
 
-    private double _transfer_pow = Constant._transfer_pow;
-
-    private DcMotor transfer = null;
 
     private final Outtake outtake = new Outtake();
     private final Intake intake = new Intake();
+    private final Transfer transfer = new Transfer();
 
 
     @Override
@@ -33,8 +31,6 @@ public class SimpleDrivingOP extends LinearOpMode {
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
 
 
-        transfer = hardwareMap.get(DcMotor.class, "transfer");
-
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -44,8 +40,6 @@ public class SimpleDrivingOP extends LinearOpMode {
         backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
 
         telemetry.addData("Status", "Initialized");
         telemetry.update();
@@ -68,21 +62,21 @@ public class SimpleDrivingOP extends LinearOpMode {
 
             if(gamepad1.leftBumperWasPressed())
             {
-                transfer.setPower(_transfer_pow);   //transfer
+                transfer.TurnOn();   //transfer
             }
             if(gamepad1.leftBumperWasReleased())
             {
-                transfer.setPower(0);
+                transfer.TurnOff();
             }
 
             if(gamepad1.crossWasPressed())
             {
-                transfer.setPower(-_transfer_pow);   //garbage balls
+                transfer.Garbage(); //garbage balls
                 intake.Garbage();
             }
             if(gamepad1.crossWasReleased())
             {
-                transfer.setPower(0);
+                transfer.TurnOff();
                 intake.TurnOff();
             }
 

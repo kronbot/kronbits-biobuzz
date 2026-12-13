@@ -8,7 +8,10 @@ import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.Constant;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -23,12 +26,12 @@ public class Auto extends OpMode
     private ElapsedTime timeStart = new ElapsedTime();
     private ElapsedTime timeEnd = new ElapsedTime();
 
-    private final Outtake outtake = new Outtake();
+    private DcMotorEx outake = null;
 
     private DcMotor transfer = null;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose = p.of(86, 133, 0);
+    private final Pose startPose = p.of(86, 133, 90);
 
     private final Pose midPose = p.of(103,113,0);
     private final Pose park = p.of(130, 45, 0);
@@ -44,25 +47,47 @@ public class Auto extends OpMode
     @Override
     public void init()
     {
-        outtake.Init(hardwareMap);
+        outake = hardwareMap.get(DcMotorEx.class, "outake");
         transfer = hardwareMap.get(DcMotor.class, "transfer");
+
+        outake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
+
+        outake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
     @Override
     public void start()
     {
-        while(outtake.OuttakeVelocity() < Constant._outake_velocity){
-            outtake.TurnOn();
+        while(outake.getVelocity() >= Constant._outake_velocity - 25 || outake.getVelocity() <= Constant._outake_velocity + 25){
+            outake.setVelocity(Constant._outake_velocity);
         }
         timeStart.reset();
-        while(timeStart.seconds() < 3.0){
+        while(timeStart.seconds() < 0.5){
+            outake.setVelocity(Constant._outake_velocity);
             transfer.setPower(Constant._transfer_pow);
         }
         transfer.setPower(0);
-        outtake.TurnOff();
+        while(timeStart.seconds() < 0.5){
+            outake.setVelocity(Constant._outake_velocity);
+            transfer.setPower(Constant._transfer_pow);
+        }
+        transfer.setPower(0);
+        while(timeStart.seconds() < 0.5){
+            outake.setVelocity(Constant._outake_velocity);
+            transfer.setPower(Constant._transfer_pow);
+        }
+        transfer.setPower(0);
+        while(timeStart.seconds() < 0.5){
+            outake.setVelocity(Constant._outake_velocity);
+            transfer.setPower(Constant._transfer_pow);
+        }
+        transfer.setPower(0);
+        outake.setVelocity(0);
         schedule(follow(follower, mid()));
         schedule(follow(follower, park()));
     }

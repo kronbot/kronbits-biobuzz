@@ -14,14 +14,12 @@ public class SimpleDrivingOP extends LinearOpMode {
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
 
-    private double _intake_pow = Constant._intake_pow;
     private double _transfer_pow = Constant._transfer_pow;
-
-    private DcMotor intake = null;
 
     private DcMotor transfer = null;
 
     private final Outtake outtake = new Outtake();
+    private final Intake intake = new Intake();
 
 
     @Override
@@ -34,20 +32,18 @@ public class SimpleDrivingOP extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
 
-        intake = hardwareMap.get(DcMotor.class, "intake");
+
         transfer = hardwareMap.get(DcMotor.class, "transfer");
 
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
-        intake.setDirection(DcMotor.Direction.FORWARD);
 
         frontLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backLeftDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backRightDrive.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
@@ -62,12 +58,12 @@ public class SimpleDrivingOP extends LinearOpMode {
 
             if(gamepad1.leftTriggerWasPressed())
             {
-                intake.setPower(_intake_pow);   //intake
+                intake.TurnOn();   //intake
 
             }
             if(gamepad1.leftTriggerWasReleased())
             {
-                intake.setPower(0);
+                intake.TurnOff();
             }
 
             if(gamepad1.leftBumperWasPressed())
@@ -82,12 +78,12 @@ public class SimpleDrivingOP extends LinearOpMode {
             if(gamepad1.crossWasPressed())
             {
                 transfer.setPower(-_transfer_pow);   //garbage balls
-                intake.setPower(-_intake_pow);
+                intake.Garbage();
             }
             if(gamepad1.crossWasReleased())
             {
                 transfer.setPower(0);
-                intake.setPower(0);
+                intake.TurnOff();
             }
 
             ///CONTROL HUB IP 192.168.43.1

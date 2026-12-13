@@ -8,10 +8,7 @@ import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.teamcode.Constant;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -26,7 +23,7 @@ public class Auto extends OpMode
     private ElapsedTime timeStart = new ElapsedTime();
     private ElapsedTime timeEnd = new ElapsedTime();
 
-    private DcMotorEx outake = null;
+    private final Outtake outtake = new Outtake();
 
     private DcMotor transfer = null;
     private final PoseFactory p = PoseFactory.degrees();
@@ -47,9 +44,8 @@ public class Auto extends OpMode
     @Override
     public void init()
     {
-        outake = hardwareMap.get(DcMotorEx.class, "outake");
+        outtake.Init(hardwareMap);
         transfer = hardwareMap.get(DcMotor.class, "transfer");
-        outake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
@@ -58,16 +54,15 @@ public class Auto extends OpMode
     @Override
     public void start()
     {
-        while(outake.getVelocity() < Constant._outake_velocity){
-            outake.setVelocity(Constant._outake_velocity);
+        while(outtake.OuttakeVelocity() < Constant._outake_velocity){
+            outtake.TurnOn();
         }
         timeStart.reset();
         while(timeStart.seconds() < 3.0){
-            outake.setVelocity(Constant._outake_velocity);
             transfer.setPower(Constant._transfer_pow);
         }
         transfer.setPower(0);
-        outake.setVelocity(0);
+        outtake.TurnOff();
         schedule(follow(follower, mid()));
         schedule(follow(follower, park()));
     }

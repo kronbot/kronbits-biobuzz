@@ -23,6 +23,8 @@ public class SimpleDrivingOP extends LinearOpMode {
     @Override
     public void runOpMode()
     {
+        intake.Init(hardwareMap);
+        transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);
 
         frontLeftDrive = hardwareMap.get(DcMotor.class, "front_left_drive");

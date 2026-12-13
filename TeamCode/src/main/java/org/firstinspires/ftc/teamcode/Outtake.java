@@ -60,7 +60,10 @@ public class Outtake {
         return outtake.getVelocity();
     }
     public void Update(){
-
+        outtakeVelocity = Constant._outake_velocity;
+        if(isOuttakeOn) {
+            TurnOn(); //update the speed when changed in dashboard
+        }
     }
 
 }

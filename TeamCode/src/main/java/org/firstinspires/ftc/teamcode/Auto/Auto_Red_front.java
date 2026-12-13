@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.Auto;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.pedropathing.follower.Follower;
@@ -11,30 +11,31 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.Constant;
-
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+import org.firstinspires.ftc.teamcode.Constant;
+import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
+import org.firstinspires.ftc.teamcode.Transfer;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 
 @Autonomous
-public class Auto extends OpMode
+public class Auto_Red_front extends OpMode
 {
+    private final Outtake outtake = new Outtake();
+    private final Transfer transfer = new Transfer();
+
     private Follower follower;
     private ElapsedTime timeStart = new ElapsedTime();
     private ElapsedTime timeEnd = new ElapsedTime();
 
-    private DcMotorEx outake = null;
-
-    private DcMotor transfer = null;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose = p.of(86, 133, 90);
+    private final Pose startPose = p.of(55, 13, 270);
 
-    private final Pose midPose = p.of(103,113,0);
-    private final Pose park = p.of(130, 45, 0);
+    private final Pose midPose = p.of(28,43,0);
+    private final Pose park = p.of(10, 97, 0);
 
     private Path mid()
     {
@@ -47,47 +48,45 @@ public class Auto extends OpMode
     @Override
     public void init()
     {
-        outake = hardwareMap.get(DcMotorEx.class, "outake");
-        transfer = hardwareMap.get(DcMotor.class, "transfer");
-
-        outake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
-
-        outake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
     @Override
     public void start()
     {
-        while(outake.getVelocity() >= Constant._outake_velocity - 25 || outake.getVelocity() <= Constant._outake_velocity + 25){
-            outake.setVelocity(Constant._outake_velocity);
+
+        while(outtake.OuttakeVelocity() >= Constant._outake_velocity - 25 || outtake.OuttakeVelocity() <= Constant._outake_velocity + 25){
+            outtake.TurnOn();
         }
         timeStart.reset();
         while(timeStart.seconds() < 0.5){
-            outake.setVelocity(Constant._outake_velocity);
-            transfer.setPower(Constant._transfer_pow);
+            outtake.TurnOn();
+            transfer.TurnOn();
         }
-        transfer.setPower(0);
-        while(timeStart.seconds() < 0.5){
-            outake.setVelocity(Constant._outake_velocity);
-            transfer.setPower(Constant._transfer_pow);
+        transfer.TurnOff();
+
+        while(timeStart.seconds() < 1)
+        {
+            outtake.TurnOn();
+            transfer.TurnOn();
         }
-        transfer.setPower(0);
-        while(timeStart.seconds() < 0.5){
-            outake.setVelocity(Constant._outake_velocity);
-            transfer.setPower(Constant._transfer_pow);
+        transfer.TurnOff();
+
+        while(timeStart.seconds() < 1.5){
+            outtake.TurnOn();
+            transfer.TurnOn();
         }
-        transfer.setPower(0);
-        while(timeStart.seconds() < 0.5){
-            outake.setVelocity(Constant._outake_velocity);
-            transfer.setPower(Constant._transfer_pow);
+        transfer.TurnOff();
+
+        while(timeStart.seconds() < 2){
+            outtake.TurnOn();
+            transfer.TurnOn();
         }
-        transfer.setPower(0);
-        outake.setVelocity(0);
+
+        transfer.TurnOff();
+        outtake.TurnOff();
         schedule(follow(follower, mid()));
         schedule(follow(follower, park()));
     }

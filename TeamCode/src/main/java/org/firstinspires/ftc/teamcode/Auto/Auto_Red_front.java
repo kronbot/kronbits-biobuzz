@@ -7,15 +7,15 @@ import com.pedropathing.math.Pose;
 import static com.pedropathing.api.Paths.*;
 import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Scheduler;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import org.firstinspires.ftc.teamcode.Constant;
+import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
+import org.firstinspires.ftc.teamcode.Position;
 import org.firstinspires.ftc.teamcode.Transfer;
 import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
@@ -23,6 +23,7 @@ import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 @Autonomous
 public class Auto_Red_front extends OpMode
 {
+    private final Intake intake = new Intake();
     private final Outtake outtake = new Outtake();
     private final Transfer transfer = new Transfer();
 
@@ -48,6 +49,9 @@ public class Auto_Red_front extends OpMode
     @Override
     public void init()
     {
+        intake.Init(hardwareMap);
+        transfer.Init(hardwareMap);
+        outtake.Init(hardwareMap);
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
@@ -56,8 +60,8 @@ public class Auto_Red_front extends OpMode
     @Override
     public void start()
     {
-
-        while(outtake.OuttakeVelocity() >= Constant._outake_velocity - 25 || outtake.OuttakeVelocity() <= Constant._outake_velocity + 25){
+        intake.TurnOn();
+        while(outtake.OuttakeVelocity() <= Constant._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constant._outake_velocity + 25){
             outtake.TurnOn();
         }
         timeStart.reset();
@@ -96,5 +100,10 @@ public class Auto_Red_front extends OpMode
     {
         follower.update();
         Scheduler.execute();
+    }
+
+    @Override
+    public void stop() {
+        Position.autonomousEndPose = follower.pose(); //saves your position in that file
     }
 }

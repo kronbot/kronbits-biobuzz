@@ -16,7 +16,7 @@ public class Transfer {
 
     public void Init(HardwareMap hardwareMap)
     {
-        transfer = hardwareMap.get(DcMotorEx.class, "intake");
+        transfer = hardwareMap.get(DcMotorEx.class, "transfer");
         transfer.setDirection(DcMotor.Direction.FORWARD);
         transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }

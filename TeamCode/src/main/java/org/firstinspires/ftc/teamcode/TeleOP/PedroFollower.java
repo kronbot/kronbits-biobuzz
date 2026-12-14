@@ -4,9 +4,12 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
+import com.pedropathing.utils.Angle;
+import com.pedropathing.utils.Utils;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.Constant;
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.Position;
@@ -22,6 +25,10 @@ public class PedroFollower extends OpMode {
     private final Transfer transfer = new Transfer();
 
     private boolean RobotCentric = true;
+
+    private Pose blueHiveClosePose = Constant.blueHiveClosePose;
+
+    private double kP = Constant.aimingKP;
 
     @Override
     public void init() {
@@ -70,44 +77,23 @@ public class PedroFollower extends OpMode {
         {
             RobotCentric = !RobotCentric;
         }
-
-        if (RobotCentric == true)
-        {
-            DrivePowers powers = ManualDrive.fieldCentric(
-                    -gamepad1.left_stick_y,
-                    gamepad1.left_stick_x,
-                    gamepad1.right_stick_x,
-                    follower.pose().heading()
-            );
-            follower.manual(powers);
-        }
-        else if(RobotCentric == false)
-        {
-            ManualDrive.driveOrHold(
-                    follower,
-                    -gamepad1.left_stick_y,
-                    -gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x
-            );
-        }
         follower.update();
-
-        Pose robotPose = follower.pose();// returns a Pose object
-
-        if(gamepad1.rightTriggerWasPressed())
-        {
-            if (robotPose.x() < 70) { // -90 grade
-                follower.hold(new Pose(robotPose.x(), robotPose.y(), Math.toRadians(-90)));
-            } else { // 90 grade
-                follower.hold(new Pose(robotPose.x(), robotPose.y(), Math.toRadians(90)));
-            }
-
+        double forward = -gamepad1.left_stick_y;
+        double lateral = -gamepad1.left_stick_x;
+        double turn = -gamepad1.right_stick_x;
+        Pose robotPose = follower.pose();
+        if(gamepad1.right_trigger_pressed) {
+            double desired = Math.atan2(blueHiveClosePose.y() - robotPose.y(), blueHiveClosePose.x() - robotPose.x()) + Math.PI;
+            double error = Angle.normalizeSigned(desired - robotPose.heading());
+            turn = Utils.clamp(kP * error, -1, 1);
         }
-
+        follower.manual(forward, lateral, turn);
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
+        telemetry.addData("Robot Heading" , Math.toDegrees(robotPose.heading()));
 
         telemetry.update();
+        kP = Constant.aimingKP;
+        blueHiveClosePose = Constant.blueHiveClosePose;
     }
 }

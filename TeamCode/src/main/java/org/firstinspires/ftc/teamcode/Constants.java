@@ -5,7 +5,7 @@ import com.acmerobotics.dashboard.config.Config;
 @Config
 public class Constants {
     public static double _intake_pow = 1;
-    public static double _transfer_pow = 1;
+    public static double _transfer_pow = 0.5;
     public static double _outake_velocity = 1150;
 
     public static double aimingKP = 0.8;

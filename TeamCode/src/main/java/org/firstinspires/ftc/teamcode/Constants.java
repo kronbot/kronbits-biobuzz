@@ -18,5 +18,12 @@ public class Constants {
     public static volatile double blueHive2PoseY = 90;
 
 
+    public static volatile double redHive1PoseX = 58;
+    public static volatile double redHive1PoseY = 45;
+
+
+    public static volatile double redHive2PoseX = 58;
+    public static volatile double redHive2PoseY = 90;
+
 
 }

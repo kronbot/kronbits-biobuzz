@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.Transfer;
 
 
 @Autonomous
-public class Auto_Blue_front extends OpMode
+public class Red_front extends OpMode
 {
     private final Intake intake = new Intake();
     private final Outtake outtake = new Outtake();
@@ -32,10 +32,10 @@ public class Auto_Blue_front extends OpMode
 
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose = p.of(86, 128, 90);
+    private final Pose startPose = p.of(55, 13, -90);
 
-    private final Pose midPose = p.of(103,113,0);
-    private final Pose park = p.of(130, 45, 0);
+    private final Pose midPose = p.of(28,43,0);
+    private final Pose park = p.of(10, 97, 0);
 
     private Path mid()
     {
@@ -64,26 +64,38 @@ public class Auto_Blue_front extends OpMode
             outtake.TurnOn();
         }
         timeStart.reset();
+
         while(timeStart.seconds() < 0.5){
             outtake.TurnOn();
             transfer.TurnOn();
         }
-        transfer.TurnOff();
-
-        while(timeStart.seconds() < 1)
+        while(timeStart.seconds()<1)
         {
+            transfer.TurnOff();
+        }
+        timeStart.reset();
+
+        while(timeStart.seconds() < 0.5){
             outtake.TurnOn();
             transfer.TurnOn();
         }
-        transfer.TurnOff();
+        while(timeStart.seconds()<1)
+        {
+            transfer.TurnOff();
+        }
+        timeStart.reset();
 
-        while(timeStart.seconds() < 1.5){
+        while(timeStart.seconds() < 0.5){
             outtake.TurnOn();
             transfer.TurnOn();
         }
-        transfer.TurnOff();
+        while(timeStart.seconds()<1)
+        {
+            transfer.TurnOff();
+        }
+        timeStart.reset();
 
-        while(timeStart.seconds() < 2){
+        while(timeStart.seconds() < 0.5){
             outtake.TurnOn();
             transfer.TurnOn();
         }
@@ -99,8 +111,8 @@ public class Auto_Blue_front extends OpMode
     {
         follower.update();
         Scheduler.execute();
-
     }
+
     @Override
     public void stop() {
         Position.autonomousEndPose = follower.pose(); //saves your position in that file

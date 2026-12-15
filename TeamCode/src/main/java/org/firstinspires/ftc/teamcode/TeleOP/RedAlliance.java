@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.Position;
 import org.firstinspires.ftc.teamcode.Transfer;
 
 @TeleOp(name="Blue with AutoAim", group="Linear OpMode")
-public class PedroFollower extends OpMode {
+public class RedAlliance extends OpMode {
 
     private Follower follower;
     private final Outtake outtake = new Outtake();
@@ -22,8 +22,8 @@ public class PedroFollower extends OpMode {
     private final Transfer transfer = new Transfer();
 
 
-    private Pose blueHive1Pose = new Pose(Constants.blueHive1PoseX, Constants.blueHive1PoseY, 0);
-    private Pose blueHive2Pose = new Pose(Constants.blueHive2PoseX, Constants.blueHive2PoseY, 0);
+    private Pose redHive1Pose = new Pose(Constants.redHive1PoseX, Constants.redHive1PoseY, 0);
+    private Pose redHive2Pose = new Pose(Constants.redHive2PoseX, Constants.redHive2PoseY, 0);
 
     private double kP = Constants.aimingKP;
 
@@ -83,7 +83,7 @@ public class PedroFollower extends OpMode {
 
         if(gamepad1.rightStickButtonWasPressed())
         {
-            follower.setPose(new Pose(142,0,90));
+            follower.setPose(new Pose(0,0,90));
         }
 
         follower.update();
@@ -96,13 +96,13 @@ public class PedroFollower extends OpMode {
         if(gamepad1.right_trigger_pressed) {
             if(robotPose.x()<70)
             {
-                double desired = Math.atan2(blueHive1Pose.y() - robotPose.y(), blueHive1Pose.x() - robotPose.x()) + Math.PI;
+                double desired = Math.atan2(redHive1Pose.y() - robotPose.y(), redHive1Pose.x() - robotPose.x()) + Math.PI;
                 double error = Angle.normalizeSigned(desired - robotPose.heading());
                 turn = Utils.clamp(kP * error, -1, 1);
             }
             else
             {
-                double desired = Math.atan2(blueHive2Pose.y() - robotPose.y(), blueHive2Pose.x() - robotPose.x()) + Math.PI;
+                double desired = Math.atan2(redHive2Pose.y() - robotPose.y(), redHive2Pose.x() - robotPose.x()) + Math.PI;
                 double error = Angle.normalizeSigned(desired - robotPose.heading());
                 turn = Utils.clamp(kP * error, -1, 1);
             }
@@ -115,8 +115,8 @@ public class PedroFollower extends OpMode {
 
         telemetry.update();
         kP = Constants.aimingKP;
-        blueHive1Pose = new Pose(Constants.blueHive1PoseX, Constants.blueHive1PoseY, 0);
-        blueHive2Pose = new Pose(Constants.blueHive2PoseX, Constants.blueHive2PoseY, 0);
+        redHive1Pose = new Pose(Constants.redHive1PoseX, Constants.redHive1PoseY, 0);
+        redHive2Pose = new Pose(Constants.redHive2PoseX, Constants.redHive2PoseY, 0);
 
         intake.Update();
         transfer.Update();

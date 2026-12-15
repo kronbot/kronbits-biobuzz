@@ -1,16 +1,17 @@
 package org.firstinspires.ftc.teamcode.Auto;
-import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.pedropathing.follower.Follower;
-import com.pedropathing.api.PoseFactory;
-import com.pedropathing.math.Pose;
-import static com.pedropathing.api.Paths.*;
-import com.pedropathing.paths.Path;
-import com.pedropathing.ivy.Scheduler;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
+import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Scheduler;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
@@ -20,7 +21,7 @@ import org.firstinspires.ftc.teamcode.Transfer;
 
 
 @Autonomous
-public class Auto_Red_front extends OpMode
+public class Red_front_flower extends OpMode
 {
     private final Intake intake = new Intake();
     private final Outtake outtake = new Outtake();
@@ -32,10 +33,10 @@ public class Auto_Red_front extends OpMode
 
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose = p.of(55, 13, 270);
+    private final Pose startPose = p.of(60, 38, 90);
 
-    private final Pose midPose = p.of(28,43,0);
-    private final Pose park = p.of(10, 97, 0);
+    private final Pose midPose = p.of(45,112,0);
+    private final Pose park = p.of(10, 118, 0);
 
     private Path mid()
     {
@@ -64,30 +65,41 @@ public class Auto_Red_front extends OpMode
             outtake.TurnOn();
         }
         timeStart.reset();
+
         while(timeStart.seconds() < 0.5){
             outtake.TurnOn();
             transfer.TurnOn();
         }
-        transfer.TurnOff();
-
-        while(timeStart.seconds() < 1)
+        while(timeStart.seconds()<1)
         {
+            transfer.TurnOff();
+        }
+        timeStart.reset();
+
+        while(timeStart.seconds() < 0.5){
             outtake.TurnOn();
             transfer.TurnOn();
         }
-        transfer.TurnOff();
+        while(timeStart.seconds()<1)
+        {
+            transfer.TurnOff();
+        }
+        timeStart.reset();
 
-        while(timeStart.seconds() < 1.5){
+        while(timeStart.seconds() < 0.5){
             outtake.TurnOn();
             transfer.TurnOn();
         }
-        transfer.TurnOff();
+        while(timeStart.seconds()<1)
+        {
+            transfer.TurnOff();
+        }
+        timeStart.reset();
 
-        while(timeStart.seconds() < 2){
+        while(timeStart.seconds() < 0.5){
             outtake.TurnOn();
             transfer.TurnOn();
         }
-
         transfer.TurnOff();
         outtake.TurnOff();
         schedule(follow(follower, mid()));
@@ -99,8 +111,8 @@ public class Auto_Red_front extends OpMode
     {
         follower.update();
         Scheduler.execute();
-    }
 
+    }
     @Override
     public void stop() {
         Position.autonomousEndPose = follower.pose(); //saves your position in that file

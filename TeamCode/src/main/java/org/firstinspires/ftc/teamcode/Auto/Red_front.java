@@ -48,6 +48,7 @@ public class Red_front extends OpMode
     @Override
     public void init()
     {
+        Constants._outake_velocity = 1200;
         intake.Init(hardwareMap);
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);

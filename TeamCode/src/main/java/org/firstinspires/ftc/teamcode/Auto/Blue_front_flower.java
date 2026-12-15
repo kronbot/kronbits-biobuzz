@@ -49,6 +49,7 @@ public class Blue_front_flower extends OpMode
     @Override
     public void init()
     {
+        Constants._outake_velocity = 1200;
         intake.Init(hardwareMap);
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);

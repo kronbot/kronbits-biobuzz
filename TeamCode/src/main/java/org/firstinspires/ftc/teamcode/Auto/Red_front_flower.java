@@ -67,40 +67,20 @@ public class Red_front_flower extends OpMode
         }
         timeStart.reset();
 
-        while(timeStart.seconds() < 0.5){
-            outtake.TurnOn();
-            transfer.TurnOn();
-        }
-        while(timeStart.seconds()<1)
+        for(int i = 1; i <= 5; i ++)
         {
-            transfer.TurnOff();
+            while(timeStart.seconds() < 0.5)
+            {
+                outtake.TurnOn();
+                transfer.TurnOn();
+            }
+            while(timeStart.seconds()<1)
+            {
+                transfer.TurnOff();
+            }
+            timeStart.reset();
         }
-        timeStart.reset();
 
-        while(timeStart.seconds() < 0.5){
-            outtake.TurnOn();
-            transfer.TurnOn();
-        }
-        while(timeStart.seconds()<1)
-        {
-            transfer.TurnOff();
-        }
-        timeStart.reset();
-
-        while(timeStart.seconds() < 0.5){
-            outtake.TurnOn();
-            transfer.TurnOn();
-        }
-        while(timeStart.seconds()<1)
-        {
-            transfer.TurnOff();
-        }
-        timeStart.reset();
-
-        while(timeStart.seconds() < 0.5){
-            outtake.TurnOn();
-            transfer.TurnOn();
-        }
         transfer.TurnOff();
         outtake.TurnOff();
         schedule(follow(follower, mid()));

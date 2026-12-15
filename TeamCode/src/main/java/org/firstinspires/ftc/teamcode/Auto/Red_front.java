@@ -66,39 +66,18 @@ public class Red_front extends OpMode
         }
         timeStart.reset();
 
-        while(timeStart.seconds() < 0.5){
-            outtake.TurnOn();
-            transfer.TurnOn();
-        }
-        while(timeStart.seconds()<1)
+        for(int i = 1; i <= 5; i ++)
         {
-            transfer.TurnOff();
-        }
-        timeStart.reset();
-
-        while(timeStart.seconds() < 0.5){
-            outtake.TurnOn();
-            transfer.TurnOn();
-        }
-        while(timeStart.seconds()<1)
-        {
-            transfer.TurnOff();
-        }
-        timeStart.reset();
-
-        while(timeStart.seconds() < 0.5){
-            outtake.TurnOn();
-            transfer.TurnOn();
-        }
-        while(timeStart.seconds()<1)
-        {
-            transfer.TurnOff();
-        }
-        timeStart.reset();
-
-        while(timeStart.seconds() < 0.5){
-            outtake.TurnOn();
-            transfer.TurnOn();
+            while(timeStart.seconds() < 0.5)
+            {
+                outtake.TurnOn();
+                transfer.TurnOn();
+            }
+            while(timeStart.seconds()<1)
+            {
+                transfer.TurnOff();
+            }
+            timeStart.reset();
         }
 
         transfer.TurnOff();

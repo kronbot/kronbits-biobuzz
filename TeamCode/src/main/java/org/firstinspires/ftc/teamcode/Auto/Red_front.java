@@ -61,7 +61,7 @@ public class Red_front extends OpMode
     public void start()
     {
         intake.TurnOn();
-        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 25){
+        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 125 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 125){
             outtake.TurnOn();
         }
         timeStart.reset();
@@ -82,6 +82,7 @@ public class Red_front extends OpMode
 
         transfer.TurnOff();
         outtake.TurnOff();
+
         schedule(follow(follower, mid()));
         schedule(follow(follower, park()));
     }

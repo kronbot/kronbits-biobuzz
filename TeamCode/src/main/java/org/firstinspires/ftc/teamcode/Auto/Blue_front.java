@@ -35,8 +35,8 @@ public class Blue_front extends OpMode
 
     private final Pose startPose = p.of(86, 128, 90);
 
-    private final Pose midPose = p.of(103,113,0);
-    private final Pose park = p.of(130, 45, 0);
+    private final Pose midPose = p.of(103,113,90);
+    private final Pose park = p.of(130, 45, 90);
 
     private Path mid()
     {
@@ -62,7 +62,7 @@ public class Blue_front extends OpMode
     public void start()
     {
         intake.TurnOn();
-        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 25){
+        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 125 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 125){
             outtake.TurnOn();
         }
         timeStart.reset();
@@ -80,8 +80,10 @@ public class Blue_front extends OpMode
             }
             timeStart.reset();
         }
+
         transfer.TurnOff();
         outtake.TurnOff();
+
         schedule(follow(follower, mid()));
         schedule(follow(follower, park()));
     }

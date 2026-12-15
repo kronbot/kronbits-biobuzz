@@ -33,7 +33,7 @@ public class Red_front_flower extends OpMode
 
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose = p.of(60, 38, 90);
+    private final Pose startPose = p.of(60, 132, 90);
 
     private final Pose midPose = p.of(45,112,0);
     private final Pose park = p.of(10, 118, 0);
@@ -62,7 +62,7 @@ public class Red_front_flower extends OpMode
     public void start()
     {
         intake.TurnOn();
-        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 25){
+        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 125 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 125){
             outtake.TurnOn();
         }
         timeStart.reset();

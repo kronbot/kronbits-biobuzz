@@ -13,7 +13,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.Position;
 import org.firstinspires.ftc.teamcode.Transfer;
 
-@TeleOp(name="Blue with AutoAim", group="Linear OpMode")
+@TeleOp(name="Red", group="Linear OpMode")
 public class RedAlliance extends OpMode {
 
     private Follower follower;

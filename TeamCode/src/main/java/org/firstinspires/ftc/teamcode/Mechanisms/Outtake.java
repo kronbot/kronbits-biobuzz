@@ -1,18 +1,16 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Constant;
+import org.firstinspires.ftc.teamcode.Constants;
 
 public class Outtake {
     private DcMotorEx outtake = null;
-    private double outtakeVelocity = Constant._outake_velocity;
+    private double outtakeVelocity = Constants._outake_velocity;
 
     private boolean isOuttakeForward = true;
 
@@ -26,10 +24,11 @@ public class Outtake {
     public void Telemetry(Telemetry telemetry){
         telemetry.addLine("===== OUTTAKE =====");
         telemetry.addData("Outtake velocity" , outtake.getVelocity());
+        telemetry.addData("Outtake set velocity", Constants._outake_velocity);
         telemetry.update();
     }
     public void TurnOn(){
-        outtake.setVelocity(outtakeVelocity);
+        outtake.setVelocity(Constants._outake_velocity);
         isOuttakeOn = true;
     }
 
@@ -61,7 +60,7 @@ public class Outtake {
         return outtake.getVelocity();
     }
     public void Update(){
-        outtakeVelocity = Constant._outake_velocity;
+        outtakeVelocity = Constants._outake_velocity;
         if(isOuttakeOn) {
             TurnOn(); //update the speed when changed in dashboard
         }

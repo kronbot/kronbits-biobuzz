@@ -1,18 +1,13 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Transfer {
 
     private DcMotorEx transfer = null;
-    private double _transfer_pow = Constant._transfer_pow;
+    private double _transfer_pow = Constants._transfer_pow;
 
     public void Init(HardwareMap hardwareMap)
     {
@@ -37,7 +32,7 @@ public class Transfer {
     }
 
     public void Update(){
-        _transfer_pow = Constant._outake_velocity;
+        _transfer_pow = Constants._transfer_pow;
     }
 
 }

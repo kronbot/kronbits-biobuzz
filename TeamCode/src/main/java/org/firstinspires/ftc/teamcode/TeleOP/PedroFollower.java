@@ -1,22 +1,19 @@
 package org.firstinspires.ftc.teamcode.TeleOP;
 
-import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
-import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.pedropathing.utils.Angle;
 import com.pedropathing.utils.Utils;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Constant;
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.Position;
 import org.firstinspires.ftc.teamcode.Transfer;
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
-@TeleOp(name="With AutoAim", group="Linear OpMode")
+@TeleOp(name="Blue with AutoAim", group="Linear OpMode")
 public class PedroFollower extends OpMode {
 
     private Follower follower;
@@ -24,11 +21,11 @@ public class PedroFollower extends OpMode {
     private final Intake intake = new Intake();
     private final Transfer transfer = new Transfer();
 
-    private boolean RobotCentric = true;
 
-    private Pose blueHiveClosePose = Constant.blueHiveClosePose;
+    private Pose blueHive1Pose = new Pose(Constants.blueHive1PoseX, Constants.blueHive1PoseY, 0);
+    private Pose blueHive2Pose = new Pose(Constants.blueHive2PoseX, Constants.blueHive2PoseY, 0);
 
-    private double kP = Constant.aimingKP;
+    private double kP = Constants.aimingKP;
 
     @Override
     public void init() {
@@ -36,7 +33,7 @@ public class PedroFollower extends OpMode {
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);
 
-        follower = Constants.create(hardwareMap);
+        follower = org.firstinspires.ftc.teamcode.pedroPathing.Constants.create(hardwareMap);
         follower.setPose(Position.autonomousEndPose);
         follower.update();
     }
@@ -73,27 +70,56 @@ public class PedroFollower extends OpMode {
             intake.TurnOff();
         }
 
-        if(gamepad1.circleWasPressed())
+
+        if(gamepad1.triangleWasPressed())
         {
-            RobotCentric = !RobotCentric;
+            if(outtake.IsOuttakeOn()) {
+                outtake.TurnOff();
+            }
+            else{
+                outtake.TurnOn();
+            }
         }
+
+        if(gamepad1.rightStickButtonWasPressed())
+        {
+            follower.setPose(new Pose(142,0,90));
+        }
+
         follower.update();
+
         double forward = -gamepad1.left_stick_y;
         double lateral = -gamepad1.left_stick_x;
         double turn = -gamepad1.right_stick_x;
+
         Pose robotPose = follower.pose();
         if(gamepad1.right_trigger_pressed) {
-            double desired = Math.atan2(blueHiveClosePose.y() - robotPose.y(), blueHiveClosePose.x() - robotPose.x()) + Math.PI;
-            double error = Angle.normalizeSigned(desired - robotPose.heading());
-            turn = Utils.clamp(kP * error, -1, 1);
+            if(robotPose.x()<70)
+            {
+                double desired = Math.atan2(blueHive1Pose.y() - robotPose.y(), blueHive1Pose.x() - robotPose.x()) + Math.PI;
+                double error = Angle.normalizeSigned(desired - robotPose.heading());
+                turn = Utils.clamp(kP * error, -1, 1);
+            }
+            else
+            {
+                double desired = Math.atan2(blueHive2Pose.y() - robotPose.y(), blueHive2Pose.x() - robotPose.x()) + Math.PI;
+                double error = Angle.normalizeSigned(desired - robotPose.heading());
+                turn = Utils.clamp(kP * error, -1, 1);
+            }
+
         }
         follower.manual(forward, lateral, turn);
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading" , Math.toDegrees(robotPose.heading()));
+        telemetry.addData("Robot Heading" , robotPose.heading());
 
         telemetry.update();
-        kP = Constant.aimingKP;
-        blueHiveClosePose = Constant.blueHiveClosePose;
-    }
+        kP = Constants.aimingKP;
+        blueHive1Pose = new Pose(Constants.blueHive1PoseX, Constants.blueHive1PoseY, 0);
+        blueHive2Pose = new Pose(Constants.blueHive2PoseX, Constants.blueHive2PoseY, 0);
+
+        intake.Update();
+        transfer.Update();
+        outtake.Update();
+        }
 }

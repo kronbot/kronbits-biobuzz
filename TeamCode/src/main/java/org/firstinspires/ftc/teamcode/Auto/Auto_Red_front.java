@@ -12,12 +12,11 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-import org.firstinspires.ftc.teamcode.Constant;
+import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.Position;
 import org.firstinspires.ftc.teamcode.Transfer;
-import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 
 @Autonomous
@@ -53,7 +52,7 @@ public class Auto_Red_front extends OpMode
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);
         Scheduler.reset();
-        follower = Constants.create(hardwareMap);
+        follower = org.firstinspires.ftc.teamcode.pedroPathing.Constants.create(hardwareMap);
         follower.setPose(startPose);
     }
 
@@ -61,7 +60,7 @@ public class Auto_Red_front extends OpMode
     public void start()
     {
         intake.TurnOn();
-        while(outtake.OuttakeVelocity() <= Constant._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constant._outake_velocity + 25){
+        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 25){
             outtake.TurnOn();
         }
         timeStart.reset();

@@ -1,19 +1,15 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
-import org.firstinspires.ftc.teamcode.Constant;
+import org.firstinspires.ftc.teamcode.Constants;
 
 public class Intake {
 
     private DcMotorEx intake = null;
-    private double _intake_pow = Constant._intake_pow;
+    private double _intake_pow = Constants._intake_pow;
 
     public void Init(HardwareMap hardwareMap)
     {
@@ -38,7 +34,7 @@ public class Intake {
     }
 
     public void Update(){
-        _intake_pow = Constant._outake_velocity;
+        _intake_pow = Constants._intake_pow;
     }
 
 }

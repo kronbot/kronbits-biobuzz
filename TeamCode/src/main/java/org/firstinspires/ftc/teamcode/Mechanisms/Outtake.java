@@ -10,7 +10,6 @@ import org.firstinspires.ftc.teamcode.Constants;
 
 public class Outtake {
     private DcMotorEx outtake = null;
-    private double outtakeVelocity = Constants._outake_velocity;
 
     private boolean isOuttakeForward = true;
 
@@ -60,7 +59,6 @@ public class Outtake {
         return outtake.getVelocity();
     }
     public void Update(){
-        outtakeVelocity = Constants._outake_velocity;
         if(isOuttakeOn) {
             TurnOn(); //update the speed when changed in dashboard
         }

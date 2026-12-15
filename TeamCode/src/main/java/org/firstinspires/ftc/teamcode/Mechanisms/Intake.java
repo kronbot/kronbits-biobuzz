@@ -9,7 +9,8 @@ import org.firstinspires.ftc.teamcode.Constants;
 public class Intake {
 
     private DcMotorEx intake = null;
-    private double _intake_pow = Constants._intake_pow;
+    private boolean isOn = false;
+    private double direction = 1;
 
     public void Init(HardwareMap hardwareMap)
     {
@@ -20,21 +21,28 @@ public class Intake {
 
     public void TurnOn()
     {
-        intake.setPower(_intake_pow);
+        isOn = true;
+        direction = 1;
+        intake.setPower(Constants._intake_pow);
     }
 
     public void TurnOff()
     {
+        isOn = false;
         intake.setPower(0);
     }
 
     public void Garbage()
     {
-        intake.setPower(-_intake_pow);
+        isOn = true;
+        direction = -1;
+        intake.setPower(-Constants._intake_pow);
     }
 
     public void Update(){
-        _intake_pow = Constants._intake_pow;
+        if (isOn) {
+            intake.setPower(direction * Constants._intake_pow);
+        }
     }
 
 }

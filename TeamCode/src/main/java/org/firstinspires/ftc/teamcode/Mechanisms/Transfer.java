@@ -7,7 +7,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Transfer {
 
     private DcMotorEx transfer = null;
-    private double _transfer_pow = Constants._transfer_pow;
+    private boolean isOn = false;
+    private double direction = 1;
 
     public void Init(HardwareMap hardwareMap)
     {
@@ -18,21 +19,28 @@ public class Transfer {
 
     public void TurnOn()
     {
-        transfer.setPower(_transfer_pow);
+        isOn = true;
+        direction = 1;
+        transfer.setPower(Constants._transfer_pow);
     }
 
     public void TurnOff()
     {
+        isOn = false;
         transfer.setPower(0);
     }
 
     public void Garbage()
     {
-        transfer.setPower(-_transfer_pow);
+        isOn = true;
+        direction = -1;
+        transfer.setPower(-Constants._transfer_pow);
     }
 
     public void Update(){
-        _transfer_pow = Constants._transfer_pow;
+        if (isOn) {
+            transfer.setPower(direction * Constants._transfer_pow);
+        }
     }
 
 }

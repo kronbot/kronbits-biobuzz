@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Constants;
 
 public class Intake {
@@ -45,4 +46,11 @@ public class Intake {
         }
     }
 
+    public void Telemetry(Telemetry telemetry)
+    {
+        telemetry.addLine("==> INTAKE");
+        telemetry.addData("Is on:", isOn);
+        telemetry.addData("Intake power:" , intake.getPower());
+        telemetry.addData("Intake set power:", Constants._intake_pow);
+    }
 }

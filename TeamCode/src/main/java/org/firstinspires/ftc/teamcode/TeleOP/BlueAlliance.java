@@ -59,7 +59,6 @@ public class BlueAlliance extends OpMode {
         {
             transfer.TurnOff();
         }
-
         if(gamepad1.crossWasPressed())
         {
             transfer.Garbage(); //garbage balls
@@ -84,7 +83,7 @@ public class BlueAlliance extends OpMode {
 
         if(gamepad1.rightStickButtonWasPressed())
         {
-            follower.setPose(new Pose(142,0,90));
+            follower.setPose(new Pose(135,9,Math.PI/2));
         }
 
         follower.update();
@@ -110,9 +109,20 @@ public class BlueAlliance extends OpMode {
 
         }
         follower.manual(forward, lateral, turn);
+
+        telemetry.addLine("====== Robot Pose ======");
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading" , robotPose.heading());
+        telemetry.addData("Robot Heading" , Math.toDegrees(robotPose.heading()));
+
+        telemetry.addLine("====== Motors ======");
+
+        intake.Telemetry(telemetry);
+        transfer.Telemetry(telemetry);
+        outtake.Telemetry(telemetry);
+
+        telemetry.update();
+
 
         telemetry.update();
         kP = Constants.aimingKP;

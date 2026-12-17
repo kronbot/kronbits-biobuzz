@@ -7,6 +7,7 @@ import com.pedropathing.utils.Utils;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
@@ -84,7 +85,7 @@ public class RedAlliance extends OpMode {
 
         if(gamepad1.rightStickButtonWasPressed())
         {
-            follower.setPose(new Pose(0,0,90));
+            follower.setPose(new Pose(9,9,Math.PI/2));
         }
 
         follower.update();
@@ -110,11 +111,20 @@ public class RedAlliance extends OpMode {
 
         }
         follower.manual(forward, lateral, turn);
+
+        telemetry.addLine("====== Robot Pose ======");
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading" , robotPose.heading());
+        telemetry.addData("Robot Heading" , Math.toDegrees(robotPose.heading()));
+
+        telemetry.addLine("====== Motors ======");
+
+        intake.Telemetry(telemetry);
+        transfer.Telemetry(telemetry);
+        outtake.Telemetry(telemetry);
 
         telemetry.update();
+
         kP = Constants.aimingKP;
         redHive1Pose = new Pose(Constants.redHive1PoseX, Constants.redHive1PoseY, 0);
         redHive2Pose = new Pose(Constants.redHive2PoseX, Constants.redHive2PoseY, 0);

@@ -4,6 +4,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 public class Transfer {
 
     private DcMotorEx transfer = null;
@@ -41,6 +43,15 @@ public class Transfer {
         if (isOn) {
             transfer.setPower(direction * Constants._transfer_pow);
         }
+    }
+
+    public void Telemetry(Telemetry telemetry)
+    {
+        telemetry.addLine("==> TRANSFER");
+        telemetry.addData("Is on:", isOn);
+        telemetry.addData("Direction:", direction);
+        telemetry.addData("Transfer power:" , transfer.getPower());
+        telemetry.addData("Transfer set power:", Constants._transfer_pow);
     }
 
 }

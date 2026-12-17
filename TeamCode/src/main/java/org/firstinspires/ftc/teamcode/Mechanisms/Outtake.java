@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.PIDCoefficients;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Constants;
@@ -13,8 +14,8 @@ public class Outtake {
     private DcMotorEx outtake = null;
 
     private boolean isOuttakeForward = true;
-    PIDCoefficients originalCoef;
-    PIDCoefficients newCoef;
+    PIDFCoefficients originalCoef;
+    PIDFCoefficients newCoef;
 
     private boolean isOuttakeOn = false;
     public void Init(HardwareMap hardwareMap){
@@ -22,8 +23,7 @@ public class Outtake {
         outtake.setDirection(DcMotorSimple.Direction.FORWARD);
         outtake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         outtake.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        originalCoef = outtake.getPIDCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        //outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,Constants.OUTTAKE_P, Constants.OUTTAKE_I,Constants.OUTTAKE_D);
+        originalCoef = outtake.getPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER);
     }
     public void Telemetry(Telemetry telemetry){
         telemetry.addLine("==> OUTTAKE ");
@@ -34,6 +34,7 @@ public class Outtake {
         telemetry.addData("P", originalCoef.p);
         telemetry.addData("I", originalCoef.i);
         telemetry.addData("D", originalCoef.d);
+        telemetry.addData("F", originalCoef.f);
         if(newCoef == null){
             telemetry.addLine("No new Coef");
         }
@@ -42,6 +43,7 @@ public class Outtake {
             telemetry.addData("P", newCoef.p);
             telemetry.addData("I", newCoef.i);
             telemetry.addData("D", newCoef.d);
+            telemetry.addData("F", newCoef.f);
         }
     }
     public void TurnOn(){
@@ -80,8 +82,8 @@ public class Outtake {
         if(isOuttakeOn) {
             TurnOn(); //update the speed when changed in dashboard
         }
-        newCoef = new PIDCoefficients(Constants.OUTTAKE_P, Constants.OUTTAKE_I,Constants.OUTTAKE_D);
-        outtake.setPIDCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, newCoef);
+        newCoef = new PIDFCoefficients(Constants.OUTTAKE_P, Constants.OUTTAKE_I,Constants.OUTTAKE_D,Constants.OUTTAKE_F);
+        outtake.setPIDFCoefficients(DcMotorEx.RunMode.RUN_USING_ENCODER, newCoef);
     }
 
 }

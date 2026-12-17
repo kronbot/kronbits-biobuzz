@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.Constants;
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.Position;
-import org.firstinspires.ftc.teamcode.Transfer;
+import org.firstinspires.ftc.teamcode.Mechanisms.Transfer;
 
 @TeleOp(name="Blue", group="Linear OpMode")
 public class BlueAlliance extends OpMode {

@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
-import org.firstinspires.ftc.teamcode.Transfer;
+import org.firstinspires.ftc.teamcode.Mechanisms.Transfer;
 
 @TeleOp(name="Without AutoAim", group="Linear OpMode")
 public class SimpleDrivingOP extends LinearOpMode {

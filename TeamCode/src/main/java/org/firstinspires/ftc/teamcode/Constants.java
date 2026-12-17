@@ -25,10 +25,14 @@ public class Constants {
     public static volatile double redHive2PoseX = 58;
     public static volatile double redHive2PoseY = 90;
 
-    public static double OUTTAKE_P = 1.41237;
-    public static double OUTTAKE_I = 0.14123;
+    //public static double OUTTAKE_P = 1.41237;
+    //public static double OUTTAKE_I = 0.14123;
+    //public static double OUTTAKE_D = 0;
+    //public static double OUTTAKE_F = 14.1237;
+
+
+    public static double OUTTAKE_P = 10;
+    public static double OUTTAKE_I = 3;
     public static double OUTTAKE_D = 0;
-    public static double OUTTAKE_F = 14.1237;
-
-
+    public static double OUTTAKE_F = 0;
 }

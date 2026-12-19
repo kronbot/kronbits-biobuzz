@@ -29,9 +29,12 @@ public class BlueAlliance extends OpMode {
 
     @Override
     public void init() {
+        Constants._transfer_pow = 0.5;
         intake.Init(hardwareMap);
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);
+
+        outtake.TurnOn();
 
         follower = org.firstinspires.ftc.teamcode.pedroPathing.Constants.create(hardwareMap);
         follower.setPose(Position.autonomousEndPose);

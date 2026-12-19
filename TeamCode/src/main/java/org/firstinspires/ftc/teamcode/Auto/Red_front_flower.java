@@ -33,7 +33,7 @@ public class Red_front_flower extends OpMode
 
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose = p.of(60, 132, 90);
+    private final Pose startPose = p.of(60, 133, 90);
 
     private final Pose midPose = p.of(45,112,0);
     private final Pose park = p.of(10, 118, 0);
@@ -49,7 +49,6 @@ public class Red_front_flower extends OpMode
     @Override
     public void init()
     {
-        Constants._outake_velocity = 1200;
         intake.Init(hardwareMap);
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);
@@ -62,25 +61,25 @@ public class Red_front_flower extends OpMode
     public void start()
     {
         intake.TurnOn();
-        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 125 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 125){
+        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 25){
             outtake.TurnOn();
         }
         timeStart.reset();
 
         for(int i = 1; i <= 5; i ++)
         {
-            while(timeStart.seconds() < 0.5)
+            while(timeStart.seconds() < 0.1)
             {
                 outtake.TurnOn();
                 transfer.TurnOn();
             }
-            while(timeStart.seconds()<1)
+            while(timeStart.seconds()<0.5)
             {
                 transfer.TurnOff();
             }
             timeStart.reset();
         }
-
+        intake.TurnOff();
         transfer.TurnOff();
         outtake.TurnOff();
         schedule(follow(follower, mid()));

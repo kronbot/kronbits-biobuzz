@@ -46,10 +46,16 @@ public class Blue_front_flower extends OpMode
         return  line(midPose, park).linear(midPose, park);
     }
 
+    private void waitForOuttake(){
+        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 25){
+            outtake.TurnOn();
+        }
+
+    }
+
     @Override
     public void init()
     {
-        Constants._outake_velocity = 1200;
         intake.Init(hardwareMap);
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);
@@ -61,25 +67,52 @@ public class Blue_front_flower extends OpMode
     @Override
     public void start()
     {
-        intake.TurnOn();
-        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 125 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 125){
-            outtake.TurnOn();
-        }
+        waitForOuttake();
         timeStart.reset();
-
-        for(int i = 1; i <= 5; i ++)
+        intake.TurnOn();
+        ///transfer.SetPower(0.3);
+        for(int i = 1; i <= 4; i ++)
         {
-            while(timeStart.seconds() < 0.5)
+            waitForOuttake();
+            transfer.TurnOn();
+            telemetry.addLine("1");
+            outtake.Telemetry(telemetry);
+            transfer.Telemetry(telemetry);
+            telemetry.update();
+            timeStart.reset();
+            while(outtake.OuttakeVelocity() >= Constants._outake_velocity - 50 && outtake.OuttakeVelocity() <= Constants._outake_velocity + 50)
             {
-                outtake.TurnOn();
                 transfer.TurnOn();
+                telemetry.addLine("2");
+                outtake.Telemetry(telemetry);
+                transfer.Telemetry(telemetry);
+                telemetry.update();
+                if(timeStart.seconds()>10)
+                    break;
             }
+            transfer.TurnOff();
+            telemetry.addLine("3");
+            outtake.Telemetry(telemetry);
+            transfer.Telemetry(telemetry);
+            telemetry.update();
+            timeStart.reset();
             while(timeStart.seconds()<1)
             {
                 transfer.TurnOff();
             }
-            timeStart.reset();
+
+
+//          */  while(timeStart.seconds() < 0.1)
+//            {
+//                transfer.TurnOn();
+//            }
+//            while(timeStart.seconds()<2)
+//            {
+//                transfer.TurnOff();
+//            }/*
         }
+
+        intake.TurnOff();
         transfer.TurnOff();
         outtake.TurnOff();
         schedule(follow(follower, mid()));

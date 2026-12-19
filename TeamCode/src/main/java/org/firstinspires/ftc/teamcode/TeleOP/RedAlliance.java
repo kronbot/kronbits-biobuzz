@@ -30,7 +30,7 @@ public class RedAlliance extends OpMode {
 
     @Override
     public void init() {
-        Constants._outake_velocity = 1150;
+        Constants._transfer_pow = 0.5;
         intake.Init(hardwareMap);
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);

@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.Mechanisms.Transfer;
 
-@TeleOp(name="Without AutoAim", group="Linear OpMode")
+//@TeleOp(name="Without AutoAim", group="Linear OpMode")
 public class SimpleDrivingOP extends LinearOpMode {
 
     private ElapsedTime runtime = new ElapsedTime();

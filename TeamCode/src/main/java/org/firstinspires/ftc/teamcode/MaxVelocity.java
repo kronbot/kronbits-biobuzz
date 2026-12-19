@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
-@TeleOp(name="MaxVelocityCalculator", group="Linear OpMode")
+//@TeleOp(name="MaxVelocityCalculator", group="Linear OpMode")
 public class MaxVelocity extends LinearOpMode {
     private DcMotorEx motor = null;
     double currentVelocity;

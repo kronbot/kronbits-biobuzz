@@ -19,7 +19,11 @@ public class Transfer {
         transfer.setDirection(DcMotor.Direction.FORWARD);
         transfer.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
-
+    public void SetPower(double power){
+        Constants._transfer_pow = power;
+        if(isOn)
+            TurnOn();
+    }
     public void TurnOn()
     {
         isOn = true;

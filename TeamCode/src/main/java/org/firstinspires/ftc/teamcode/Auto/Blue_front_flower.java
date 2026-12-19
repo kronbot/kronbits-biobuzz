@@ -67,54 +67,7 @@ public class Blue_front_flower extends OpMode
     @Override
     public void start()
     {
-        waitForOuttake();
-        timeStart.reset();
-        intake.TurnOn();
-        ///transfer.SetPower(0.3);
-        for(int i = 1; i <= 4; i ++)
-        {
-            waitForOuttake();
-            transfer.TurnOn();
-            telemetry.addLine("1");
-            outtake.Telemetry(telemetry);
-            transfer.Telemetry(telemetry);
-            telemetry.update();
-            timeStart.reset();
-            while(outtake.OuttakeVelocity() >= Constants._outake_velocity - 50 && outtake.OuttakeVelocity() <= Constants._outake_velocity + 50)
-            {
-                transfer.TurnOn();
-                telemetry.addLine("2");
-                outtake.Telemetry(telemetry);
-                transfer.Telemetry(telemetry);
-                telemetry.update();
-                if(timeStart.seconds()>10)
-                    break;
-            }
-            transfer.TurnOff();
-            telemetry.addLine("3");
-            outtake.Telemetry(telemetry);
-            transfer.Telemetry(telemetry);
-            telemetry.update();
-            timeStart.reset();
-            while(timeStart.seconds()<1)
-            {
-                transfer.TurnOff();
-            }
 
-
-//          */  while(timeStart.seconds() < 0.1)
-//            {
-//                transfer.TurnOn();
-//            }
-//            while(timeStart.seconds()<2)
-//            {
-//                transfer.TurnOff();
-//            }/*
-        }
-
-        intake.TurnOff();
-        transfer.TurnOff();
-        outtake.TurnOff();
         schedule(follow(follower, mid()));
         schedule(follow(follower, park()));
     }

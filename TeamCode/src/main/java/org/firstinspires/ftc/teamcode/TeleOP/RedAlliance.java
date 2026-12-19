@@ -35,6 +35,8 @@ public class RedAlliance extends OpMode {
         transfer.Init(hardwareMap);
         outtake.Init(hardwareMap);
 
+        intake.TurnOn();
+
         follower = org.firstinspires.ftc.teamcode.pedroPathing.Constants.create(hardwareMap);
         follower.setPose(Position.autonomousEndPose);
         follower.update();

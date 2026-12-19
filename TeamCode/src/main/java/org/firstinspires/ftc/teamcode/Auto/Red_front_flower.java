@@ -45,6 +45,12 @@ public class Red_front_flower extends OpMode
     private Path park(){
         return  line(midPose, park).linear(midPose, park);
     }
+    private void waitForOuttake(){
+        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 25){
+            outtake.TurnOn();
+        }
+
+    }
 
     @Override
     public void init()
@@ -60,28 +66,6 @@ public class Red_front_flower extends OpMode
     @Override
     public void start()
     {
-        intake.TurnOn();
-        while(outtake.OuttakeVelocity() <= Constants._outake_velocity - 25 || outtake.OuttakeVelocity() >= Constants._outake_velocity + 25){
-            outtake.TurnOn();
-        }
-        timeStart.reset();
-
-        for(int i = 1; i <= 5; i ++)
-        {
-            while(timeStart.seconds() < 0.1)
-            {
-                outtake.TurnOn();
-                transfer.TurnOn();
-            }
-            while(timeStart.seconds()<0.5)
-            {
-                transfer.TurnOff();
-            }
-            timeStart.reset();
-        }
-        intake.TurnOff();
-        transfer.TurnOff();
-        outtake.TurnOff();
         schedule(follow(follower, mid()));
         schedule(follow(follower, park()));
     }

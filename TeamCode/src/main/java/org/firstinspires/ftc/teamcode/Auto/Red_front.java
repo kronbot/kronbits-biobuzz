@@ -60,11 +60,13 @@ public class Red_front extends OpMode
         Scheduler.reset();
         follower = org.firstinspires.ftc.teamcode.pedroPathing.Constants.create(hardwareMap);
         follower.setPose(startPose);
+        intake.Close();
     }
 
     @Override
     public void start()
     {
+        intake.Open();
         schedule(follow(follower, mid()));
         schedule(follow(follower, park()));
     }

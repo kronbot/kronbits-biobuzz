@@ -39,12 +39,16 @@ public class BlueAlliance extends OpMode {
         runtime.reset();
 
         outtake.TurnOn();
+        intake.Close();
 
         follower = org.firstinspires.ftc.teamcode.pedroPathing.Constants.create(hardwareMap);
         follower.setPose(Position.autonomousEndPose);
         follower.update();
     }
-
+    @Override
+    public void start(){
+        intake.Open();
+    }
     @Override
     public void loop() {
         if(gamepad1.leftTriggerWasPressed())
@@ -140,5 +144,9 @@ public class BlueAlliance extends OpMode {
         intake.Update();
         transfer.Update();
         outtake.Update();
-        }
+    }
+    @Override
+    public void stop(){
+        intake.Close();
+    }
 }

@@ -60,11 +60,13 @@ public class Blue_front_THROW extends OpMode
         Scheduler.reset();
         follower = org.firstinspires.ftc.teamcode.pedroPathing.Constants.create(hardwareMap);
         follower.setPose(startPose);
+        intake.Close();
     }
 
     @Override
     public void start()
     {
+        intake.Open();
         waitForOuttake();
         timeStart.reset();
         intake.TurnOn();

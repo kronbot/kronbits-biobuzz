@@ -39,58 +39,52 @@ public class RedAlliance extends OpMode {
 
         runtime.reset();
         outtake.TurnOn();
-
+        intake.Close();
         follower = org.firstinspires.ftc.teamcode.pedroPathing.Constants.create(hardwareMap);
         follower.setPose(Position.autonomousEndPose);
         follower.update();
     }
-
+    @Override
+    public void start(){
+        intake.Open();
+    }
     @Override
     public void loop() {
-        if(gamepad1.leftTriggerWasPressed())
-        {
+        if (gamepad1.leftTriggerWasPressed()) {
             intake.TurnOn();   //intake
 
         }
-        if(gamepad1.leftTriggerWasReleased())
-        {
+        if (gamepad1.leftTriggerWasReleased()) {
             intake.TurnOff();
         }
 
-        if(gamepad1.leftBumperWasPressed())
-        {
+        if (gamepad1.leftBumperWasPressed()) {
             transfer.TurnOn();   //transfer
         }
-        if(gamepad1.leftBumperWasReleased())
-        {
+        if (gamepad1.leftBumperWasReleased()) {
             transfer.TurnOff();
         }
 
-        if(gamepad1.crossWasPressed())
-        {
+        if (gamepad1.crossWasPressed()) {
             transfer.Garbage(); //garbage balls
             intake.Garbage();
         }
-        if(gamepad1.crossWasReleased())
-        {
+        if (gamepad1.crossWasReleased()) {
             transfer.TurnOff();
             intake.TurnOff();
         }
 
 
-        if(gamepad1.triangleWasPressed())
-        {
-            if(outtake.IsOuttakeOn()) {
+        if (gamepad1.triangleWasPressed()) {
+            if (outtake.IsOuttakeOn()) {
                 outtake.TurnOff();
-            }
-            else{
+            } else {
                 outtake.TurnOn();
             }
         }
 
-        if(gamepad1.rightStickButtonWasPressed())
-        {
-            follower.setPose(new Pose(9,9,Math.PI/2));
+        if (gamepad1.rightStickButtonWasPressed()) {
+            follower.setPose(new Pose(9, 9, Math.PI / 2));
         }
 
         follower.update();
@@ -100,15 +94,12 @@ public class RedAlliance extends OpMode {
         double turn = -gamepad1.right_stick_x;
 
         Pose robotPose = follower.pose();
-        if(gamepad1.right_trigger_pressed) {
-            if(robotPose.x()<70)
-            {
+        if (gamepad1.right_trigger_pressed) {
+            if (robotPose.x() < 70) {
                 double desired = Math.atan2(redHive1Pose.y() - robotPose.y(), redHive1Pose.x() - robotPose.x()) + Math.PI;
                 double error = Angle.normalizeSigned(desired - robotPose.heading());
                 turn = Utils.clamp(kP * error, -1, 1);
-            }
-            else
-            {
+            } else {
                 double desired = Math.atan2(redHive2Pose.y() - robotPose.y(), redHive2Pose.x() - robotPose.x()) + Math.PI;
                 double error = Angle.normalizeSigned(desired - robotPose.heading());
                 turn = Utils.clamp(kP * error, -1, 1);
@@ -123,7 +114,7 @@ public class RedAlliance extends OpMode {
         telemetry.addLine("====== Robot Pose ======");
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading" , Math.toDegrees(robotPose.heading()));
+        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
 
         telemetry.addLine("====== Motors ======");
 
@@ -140,5 +131,9 @@ public class RedAlliance extends OpMode {
         intake.Update();
         transfer.Update();
         outtake.Update();
-        }
+    }
+    @Override
+    public void stop(){
+        intake.Close();
+    }
 }

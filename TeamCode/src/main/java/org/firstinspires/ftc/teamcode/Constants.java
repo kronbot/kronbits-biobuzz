@@ -6,7 +6,7 @@ import com.acmerobotics.dashboard.config.Config;
 public class Constants {
     public static volatile double _intake_pow = 1;
     public static volatile double _transfer_pow = 0.6;
-    public static volatile double _outake_velocity = 1150;
+    public static volatile double _outake_velocity = 1100;
 
     public static volatile double aimingKP = 0.8;
 
@@ -35,4 +35,6 @@ public class Constants {
     public static double OUTTAKE_I = 3;
     public static double OUTTAKE_D = 0;
     public static double OUTTAKE_F = 0;
+    public static double servoClose = 0.1;
+    public static double servoOpen = 0.6;
 }

@@ -51,6 +51,8 @@ public class BlueAlliance extends OpMode {
     }
     @Override
     public void loop() {
+
+
         if(gamepad1.leftTriggerWasPressed())
         {
             intake.TurnOn();   //intake
@@ -104,7 +106,7 @@ public class BlueAlliance extends OpMode {
 
         Pose robotPose = follower.pose();
         if(gamepad1.right_trigger_pressed) {
-            if(robotPose.x()<70)
+            if(robotPose.y()<70)
             {
                 double desired = Math.atan2(blueHive1Pose.y() - robotPose.y(), blueHive1Pose.x() - robotPose.x()) + Math.PI;
                 double error = Angle.normalizeSigned(desired - robotPose.heading());
@@ -117,6 +119,34 @@ public class BlueAlliance extends OpMode {
                 turn = Utils.clamp(kP * error, -1, 1);
             }
 
+        }
+        if(robotPose.x()<50)
+        {
+            if(robotPose.x()<30)
+            {
+                Constants._outake_velocity=1250;
+                Constants.blueHive1PoseY = 65;
+                Constants.blueHive2PoseY = 95;
+            }
+            else
+            {
+                 Constants._outake_velocity=1150;
+                Constants.blueHive1PoseY = 60;
+                Constants.blueHive2PoseY = 95;
+            }
+
+        }
+        else if(robotPose.x()>110)
+        {
+            Constants._outake_velocity = 1150;
+            Constants.blueHive1PoseY = 55;
+            Constants.blueHive2PoseY = 85;
+        }
+        else
+        {
+            Constants._outake_velocity=1100;
+            Constants.blueHive1PoseY=50;
+            Constants.blueHive2PoseY = 88;
         }
         follower.manual(forward, lateral, turn);
 

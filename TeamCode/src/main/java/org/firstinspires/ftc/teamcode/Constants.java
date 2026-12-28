@@ -11,11 +11,11 @@ public class Constants {
     public static volatile double aimingKP = 0.8;
 
     public static volatile double blueHive1PoseX = 84;
-    public static volatile double blueHive1PoseY = 45;
+    public static volatile double blueHive1PoseY = 50;
 
 
     public static volatile double blueHive2PoseX = 84;
-    public static volatile double blueHive2PoseY = 90;
+    public static volatile double blueHive2PoseY = 85;
 
 
     public static volatile double redHive1PoseX = 58;
